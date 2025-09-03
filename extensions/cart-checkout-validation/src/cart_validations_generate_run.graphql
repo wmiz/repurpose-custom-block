@@ -1,0 +1,15 @@
+query CartValidationsGenerateRunInput {
+  cart {
+    lines {
+      merchandise {
+        ... on ProductVariant {
+          product {
+            metafield(namespace: "custom", key: "block_checkout") {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+}
