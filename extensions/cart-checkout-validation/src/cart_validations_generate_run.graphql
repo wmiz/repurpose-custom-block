@@ -4,6 +4,7 @@ query CartValidationsGenerateRunInput {
       merchandise {
         ... on ProductVariant {
           product {
+            title
             metafield(namespace: "custom", key: "block_checkout") {
               value
             }

@@ -19,10 +19,11 @@ export function cartValidationsGenerateRun(input) {
     const blockCheckoutValue =
       line.merchandise?.product?.metafield?.value ?? "false";
 
+    const product_title = line.merchandise?.product?.title ?? "Unknown Product";
     // Metafields come back as strings ("true"/"false"), so compare carefully
     if (blockCheckoutValue === "true") {
       errors.push({
-        message: "This product cannot be purchased.",
+        message: `The product "${product_title}" cannot be purchased.`,
         target: "$.cart.lines", // you can also make this more specific if needed
       });
     }
